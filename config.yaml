@@ -1,0 +1,31 @@
+simulation:
+  total_ticks: 600
+  seed: 42
+  hide_layer_index: 0     # observer hides layer 0
+  log_interval: 100
+  verbose: false
+
+output:
+  gzip: true
+  schema: "v1"
+
+causal_site:
+  layers: 24
+  avg_nodes_per_layer: 7.0
+  edge_probability: 0.35
+  max_successors_R: 6
+
+tags:
+  alphabet_size_q: 4      # |A_h|
+  fusion_mode: "table"    # "table" | "sum_mod_q" | "quadratic"
+  drift_hidden: true
+
+analysis:
+  entropy:
+    max_deg_exact: 6
+    samples: 4096
+
+visualization:
+  enabled: false
+  update_interval: 10
+  save_frames: false
